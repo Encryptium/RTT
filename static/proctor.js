@@ -47,27 +47,6 @@ for (let i = 0; i < deleteButtons.length; i++) {
 	});
 }
 
-// const exportButtons = document.querySelectorAll(".export");
-
-// for (let i = 0; i < exportButtons.length; i++) {
-// 		exportButtons[i].addEventListener('click', (e) => {
-// 		exportData(e.target.parentNode.);
-// 	});
-// }
-
-// function exportData(filename, text) {
-// 	var element = document.createElement('a');
-// 	element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));
-// 	element.setAttribute('download', filename);
-
-// 	element.style.display = 'none';
-// 	document.body.appendChild(element);
-
-// 	element.click();
-
-// 	document.body.removeChild(element);
-// }
-
 
 document.getElementById("debug").addEventListener('click', () => {
 	if (document.getElementById('debug').checked) {
@@ -79,7 +58,7 @@ document.getElementById("debug").addEventListener('click', () => {
 		var debugData = document.querySelectorAll(".debug");
 
 		for (let i = 0; i < debugData.length; i++) {
-			debugData[i].style.visibility = 'visible';
+			debugData[i].style.display = '';
 		}
 	} else {
 		var el = document.querySelectorAll('*');
@@ -90,7 +69,7 @@ document.getElementById("debug").addEventListener('click', () => {
 		var debugData = document.querySelectorAll(".debug");
 
 		for (let i = 0; i < debugData.length; i++) {
-			debugData[i].style.visibility = 'hidden';
+			debugData[i].style.display = 'none';
 		}
 	}
 });

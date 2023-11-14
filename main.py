@@ -95,7 +95,7 @@ def download_data():
 
 	with open('Results.csv', 'w', newline='') as f:
 		writer = csv.writer(f)
-		writer.writerow(['Test ID', "Name", "White RAW", "Red RAW", "Green Raw", "Blue Raw", "Orange RAW", "White Avg", "Red Avg", "Green Avg", "Blue Avg", "Orange Avg"])
+		writer.writerow(['Test ID', "Name", "White RAW", "Red RAW", "Green RAW", "Blue RAW", "Orange RAW", "White Avg", "Red Avg", "Green Avg", "Blue Avg", "Orange Avg"])
 		writer.writerows(data)
 
 	si = io.StringIO()

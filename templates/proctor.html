@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Proctor | Restricted Access</title>
+		<link rel="stylesheet" href="/static/proctor.css" />
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js" integrity="sha512-q/dWJ3kcmjBLU4Qc47E4A9kTB4m3wuTY7vkFJDTZKjTs8jhyGQnaUrxa0Ytd0ssMZhbNua9hE+E7Qv1j+DyZwA==" crossorigin="anonymous"></script>
+		<script src="/static/proctor.js" defer></script>
+		<script></script>
+	</head>
+	<body>
+
+		<div id="debug-settings">
+			<label class="container">Debug Mode
+				<input type="checkbox" id="debug">
+				<span class="checkmark">⊘</span>
+			</label>
+		</div>
+
+		<h1>Sessions</h1>
+		
+		<div id="current-sessions">
+			{% for participant in completed_participants|reverse %}
+				<div id="test-{{ participant[0] }}" class="session">
+					<span class="test-id">{{ participant[0] }}</span>
+					<span class="trial">Results for <i>{{ participant[1] }}</i></span>
+					<span class="debug" title="W: {{ '%0.2f'|format(participant[7]) if participant[7] is not none else '⊘' }}ms | R: {{ '%0.2f'|format(participant[8]) if participant[8] is not none else '⊘' }}ms | G: {{ '%0.2f'|format(participant[9]) if participant[9] is not none else '⊘' }}ms | B: {{ '%0.2f'|format(participant[10]) if participant[10] is not none else '⊘' }}ms | O: {{ '%0.2f'|format(participant[11]) if participant[11] is not none else '⊘' }}ms">{{ participant[7]|int if participant[7] is not none else '⊘' }} | {{ participant[8]|int if participant[8] is not none else '⊘' }} | {{ participant[9]|int if participant[9] is not none else '⊘' }} | {{ participant[10]|int if participant[10] is not none else '⊘' }} | {{ participant[11]|int if participant[11] is not none else '⊘' }}<br><i>Hover for Exact Values</i></span>
+					<span class="status saved">Saved</span>
+					<span class="delete-button" title="Cancel Scores">⌫</span>
+				</div>
+			{% endfor %}
+		</div>
+
+		<a id="export-data" href="/proctor/data" download>Export all data</a>
+
+	</body>
+</html>

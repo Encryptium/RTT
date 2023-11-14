@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
+
+* {
+	font-family: 'IBM Plex Sans', sans-serif;
+	margin: 0;
+	padding: 0;
+	text-align: center;
+	box-sizing: border-box;
+	color: white;
+	/* border: 1px solid royalblue; */
+}
+
+body {
+	height: 100vh;
+	margin: 0;
+	padding: 0;
+	background: linear-gradient(135deg, #19262C, #493A2F);
+	overflow: hidden;
+}
+
+h1 {
+	text-align: left;
+	font-size: 3em;
+	margin-top: 2em;
+	margin-left: 2em;
+	width: fit-content;
+}
+
+#current-sessions {
+	height: 50vh;
+	width: 85%;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translateX(-50%);
+	border-radius: 35px 35px 0px 0px;
+	padding: 25px;
+	overflow-x: scroll;
+	overflow-y: hidden;
+	white-space: nowrap;
+}
+
+#current-sessions .session {
+	padding: 25px;
+	width: 250px;
+	height: 230px;
+	border-radius: 20px;
+	background: linear-gradient(45deg, #493A2F, #19262C);
+	border: 5px solid #353535;
+	position: relative;
+	display: inline-block;
+	margin-left: 10px;
+	cursor: default;
+	transition: box-shadow 0.5s;
+}
+
+#current-sessions .session:hover {
+	box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 1px 0px inset, rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+	transition: box-shadow 0.3s;
+}
+
+#current-sessions .session .test-id {
+	/*flex:1;*//*=\./*/
+	font-size: 28px;
+	font-weight: 700;
+	margin-bottom: 5px;
+	display: block;
+	text-align: left;
+}
+
+#current-sessions .session .trial {
+	margin-top: 5px;
+	/* font-weight: 600; */
+	font-size: 18px;
+	text-align: left;
+	display: block;
+	color: whitesmoke;
+	width: 100%;
+	overflow: hidden;
+}
+
+#current-sessions .session .trial i {
+	color: white;
+	font-weight: 500;
+}
+
+#current-sessions .session .debug {
+	margin-top: 10px;
+	/* font-weight: 600; */
+	font-size: 15px;
+	text-align: left;
+	display: block;
+	color: whitesmoke;
+	text-align: center;
+	visibility: hidden;
+	cursor: context-menu;
+	width: 100%;
+	overflow: hidden;
+}
+
+#current-sessions .session .status {
+	display: inline-block;
+	background-color: #607B6C;
+	padding: 6px 5px 5px 5px;
+	width: 95%;
+	border-radius: 9px;
+	/* cp;pr */
+	font-weight: 600;
+	font-size: 18px;
+	position: absolute;
+	bottom: 6px;
+	left: 5px;
+}
+
+#current-sessions .session .status.saved {
+	background-color: #2d407c;
+	color: royalblue;
+}
+
+#current-sessions .session .status.online {
+	background-color: #607B6C;
+	color: #3CB371;
+}
+
+#current-sessions .session .delete-button {
+	display: inline-block;
+	background-color: #cd5c5c5c;
+	color: white;
+	height: 45px;
+	width: 45px;
+	border-radius: 13px;
+	cursor: pointer;
+	padding-top: 13px;
+	position: absolute;
+	right: 3px;
+	top: 3px;
+}
+
+#export-data {
+	background-color: white;
+	border-radius: 4px;
+	padding: 10px;
+	color: black;
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	cursor: pointer;
+	text-decoration: none;
+	font-weight: 500;
+}
+
+/*graid*/
+
+#debug-settings {
+	position: fixed;
+	left: 15px;
+	top: 15px;
+}
+
+.container {
+	color: white;
+	display: block;
+	position: relative;
+	padding-left: 35px;
+	margin-bottom: 12px;
+	cursor: pointer;
+	font-size: 18px;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	text-align: left;
+}
+
+/* Hide the browser's default checkbox */
+.container input {
+	position: absolute;
+	opacity: 0;
+	cursor: pointer;
+	height: 0;
+	width: 0;
+}
+
+/* Create a custom checkbox */
+.checkmark {
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 25px;
+	width: 25px;
+	/* background-color: #eee; */
+	background-color: #374037;
+	border-radius: 9px;
+	outline: #ccc dashed 2px;
+	font-size: 16px;
+}
+
+/* When the checkbox is checked, add a blue background */
+.container input:checked ~ .checkmark {
+	background-color: #2196F3;
+	color: #2196F3;
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+.checkmark:after {
+	content: "";
+	position: absolute;
+	display: none;
+}
+
+/* Show the checkmark when checked */
+.container input:checked ~ .checkmark:after {
+	display: block;
+}
+
+/* Style the checkmark/indicator */
+.container .checkmark:after {
+	left: 9px;
+	top: 5px;
+	width: 5px;
+	height: 10px;
+	border: solid white;
+	border-width: 0 3px 3px 0;
+	-webkit-transform: rotate(45deg);
+	-ms-transform: rotate(45deg);
+	transform: rotate(45deg);
+}

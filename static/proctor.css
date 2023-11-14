@@ -90,10 +90,9 @@ h1 {
 	/* font-weight: 600; */
 	font-size: 15px;
 	text-align: left;
-	display: block;
+	display: none;
 	color: whitesmoke;
 	text-align: center;
-	display: none;
 	cursor: context-menu;
 	width: 100%;
 	overflow: hidden;

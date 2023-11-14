@@ -58,7 +58,7 @@ document.getElementById("debug").addEventListener('click', () => {
 		var debugData = document.querySelectorAll(".debug");
 
 		for (let i = 0; i < debugData.length; i++) {
-			debugData[i].style.display = '';
+			debugData[i].style.display = 'block';
 		}
 	} else {
 		var el = document.querySelectorAll('*');

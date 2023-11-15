@@ -48,6 +48,9 @@ for (let i = 0; i < deleteButtons.length; i++) {
 }
 
 
+const debugBar = document.getElementById("debug-bar");
+debugBar.innerHTML += navigator.userAgent;
+
 document.getElementById("debug").addEventListener('click', () => {
 	if (document.getElementById('debug').checked) {
 		var el = document.querySelectorAll('*');
@@ -56,10 +59,11 @@ document.getElementById("debug").addEventListener('click', () => {
 		}
 
 		var debugData = document.querySelectorAll(".debug");
-
 		for (let i = 0; i < debugData.length; i++) {
 			debugData[i].style.display = 'block';
 		}
+
+		debugBar.style.display = 'block';
 	} else {
 		var el = document.querySelectorAll('*');
 		for(var i = 0; i < el.length; i++){
@@ -67,9 +71,14 @@ document.getElementById("debug").addEventListener('click', () => {
 		}
 
 		var debugData = document.querySelectorAll(".debug");
-
 		for (let i = 0; i < debugData.length; i++) {
 			debugData[i].style.display = 'none';
 		}
+
+		debugBar.style.display = 'none';
 	}
 });
+
+
+
+

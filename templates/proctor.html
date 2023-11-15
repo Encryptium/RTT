@@ -25,7 +25,7 @@
 			{% for participant in completed_participants|reverse %}
 				<div id="test-{{ participant[0] }}" class="session">
 					<span class="test-id">{{ participant[0] }}</span>
-					<span class="trial">Results for <i>{{ participant[1] }}</i></span>
+					<span class="trial">Results for <i title="{{ participant[1] }}">{{ participant[1] }}</i></span>
 					<span class="debug" title="W: {{ '%0.2f'|format(participant[7]) if participant[7] is not none else '⊘' }}ms | R: {{ '%0.2f'|format(participant[8]) if participant[8] is not none else '⊘' }}ms | G: {{ '%0.2f'|format(participant[9]) if participant[9] is not none else '⊘' }}ms | B: {{ '%0.2f'|format(participant[10]) if participant[10] is not none else '⊘' }}ms | O: {{ '%0.2f'|format(participant[11]) if participant[11] is not none else '⊘' }}ms">{{ participant[7]|int if participant[7] is not none else '⊘' }} | {{ participant[8]|int if participant[8] is not none else '⊘' }} | {{ participant[9]|int if participant[9] is not none else '⊘' }} | {{ participant[10]|int if participant[10] is not none else '⊘' }} | {{ participant[11]|int if participant[11] is not none else '⊘' }}<br><i>Hover for Exact Values</i></span>
 					<span class="status saved">Saved</span>
 					<span class="delete-button" title="Cancel Scores">⌫</span>
@@ -34,6 +34,8 @@
 		</div>
 
 		<a id="export-data" href="/proctor/data" download>Export all data</a>
+
+		<div id="debug-bar"></div>
 
 	</body>
 </html>

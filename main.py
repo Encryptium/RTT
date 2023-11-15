@@ -100,7 +100,7 @@ def download_data():
 
 	si = io.StringIO()
 	cw = csv.writer(si)
-	cw.writerow(['Test ID', "Name", "White RAW", "Red RAW", "Green Raw", "Blue Raw", "Orange RAW", "White Avg", "Red Avg", "Green Avg", "Blue Avg", "Orange Avg"])
+	cw.writerow(['Test ID', "Name", "White RAW", "Red RAW", "Green RAW", "Blue RAW", "Orange RAW", "White Avg", "Red Avg", "Green Avg", "Blue Avg", "Orange Avg"])
 	cw.writerows(data)
 	output = make_response(si.getvalue())
 	output.headers["Content-Disposition"] = "attachment; filename=Results.csv"
@@ -109,4 +109,4 @@ def download_data():
 
 
 if __name__ == '__main__':
-	socket.run(app, host="0.0.0.0", port=8080, debug=True)
+	socket.run(app, host="0.0.0.0", port=8080, debug=False)

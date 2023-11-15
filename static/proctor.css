@@ -135,6 +135,7 @@ h1 {
 	position: absolute;
 	right: 3px;
 	top: 3px;
+	font-size: 16px;
 }
 
 #export-data {
@@ -229,3 +230,17 @@ h1 {
 }
 
 
+#debug-bar {
+	display: none;
+	width: 100vw;
+	height: 25px;
+	position: fixed;
+	bottom: 0px;
+	left: 5px;
+	right: 5px;
+	overflow-x: scroll;
+	overflow-y: hidden;
+	white-space: nowrap;
+	color: white;
+	text-align: left;
+}

@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, session, make_response
+from flask import Flask, render_template, request, make_response
 from flask_socketio import SocketIO, emit, join_room, send
 import sqlite3
 import ast

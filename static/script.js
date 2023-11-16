@@ -36,8 +36,8 @@ interaction.addEventListener('click', function (e) {
 	
 	socket.emit("partial_result", {uid: uid, score: endTime-startTime, trial: trial});
 	if (roundNum < totalRounds) {
-		window.alert("Great! When you are ready, click OK to move onto next round.");
-		initiateRound();
+		document.getElementById("next").style.display = 'block';
+		document.getElementById("next").addEventListener('click', initiateRound, true);
 	} else {
 		socket.emit('finalize_trial', {uid: uid, trial: trial});
 		document.querySelector(".end-screen").style.display = 'block';
@@ -59,6 +59,8 @@ function activateInteractionPanel () {
 
 function initiateRound() {
 	roundNum++;
+	document.getElementById("next").style.display = 'none';
+	document.getElementById("next").removeEventListener('click', initiateRound, true);
 	interaction.style.pointerEvents = 'none';
 	interaction.style.backgroundColor = 'black';
 	document.getElementById("center").style.backgroundColor = 'white';

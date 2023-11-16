@@ -131,6 +131,7 @@ body {
 	right: 20px;
 	cursor: pointer;
 	text-decoration: none;
-	font-weight: 500;
 	font-family: 'IBM Plex Sans';
+	font-weight: 600;
+	box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
 }

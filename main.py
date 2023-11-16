@@ -98,12 +98,39 @@ def download_data():
 		writer.writerow(['Test ID', "Name", "White RAW", "Red RAW", "Green RAW", "Blue RAW", "Orange RAW", "White Avg", "Red Avg", "Green Avg", "Blue Avg", "Orange Avg"])
 		writer.writerows(data)
 
+	for i in data:
+		with open(f'individual_results/{i[0]}-{i[1]}.csv', 'w', newline='') as f:
+			writer = csv.writer(f)
+			writer.writerow(['Test ID', "Name", "White RAW", "Red RAW", "Green RAW", "Blue RAW", "Orange RAW", "White Avg", "Red Avg", "Green Avg", "Blue Avg", "Orange Avg"])
+			writer.writerow(i)
+
 	si = io.StringIO()
 	cw = csv.writer(si)
 	cw.writerow(['Test ID', "Name", "White RAW", "Red RAW", "Green RAW", "Blue RAW", "Orange RAW", "White Avg", "Red Avg", "Green Avg", "Blue Avg", "Orange Avg"])
 	cw.writerows(data)
 	output = make_response(si.getvalue())
 	output.headers["Content-Disposition"] = "attachment; filename=Results.csv"
+	output.headers["Content-type"] = "text/csv"
+	return output
+
+@app.route('/proctor/data/<uid>')
+def download_individual_data(uid):
+	conn = sqlite3.connect('db.sqlite3')
+	c = conn.cursor()
+	data = c.execute("SELECT * FROM results WHERE uid = ?", (uid,)).fetchall()
+	conn.close()
+
+	with open('Results.csv', 'w', newline='') as f:
+		writer = csv.writer(f)
+		writer.writerow(['Test ID', "Name", "White RAW", "Red RAW", "Green RAW", "Blue RAW", "Orange RAW", "White Avg", "Red Avg", "Green Avg", "Blue Avg", "Orange Avg"])
+		writer.writerows(data)
+
+	si = io.StringIO()
+	cw = csv.writer(si)
+	cw.writerow(['Test ID', "Name", "White RAW", "Red RAW", "Green RAW", "Blue RAW", "Orange RAW", "White Avg", "Red Avg", "Green Avg", "Blue Avg", "Orange Avg"])
+	cw.writerows(data)
+	output = make_response(si.getvalue())
+	output.headers["Content-Disposition"] = f"attachment; filename={data[0][0]}-{data[0][1]}.csv"
 	output.headers["Content-type"] = "text/csv"
 	return output
 

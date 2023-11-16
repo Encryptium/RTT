@@ -38,6 +38,7 @@ interaction.addEventListener('click', function (e) {
 	if (roundNum < totalRounds) {
 		document.getElementById("next").style.display = 'block';
 		document.getElementById("next").addEventListener('click', initiateRound, true);
+		interaction.style.pointerEvents = 'none';
 	} else {
 		socket.emit('finalize_trial', {uid: uid, trial: trial});
 		document.querySelector(".end-screen").style.display = 'block';

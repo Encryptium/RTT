@@ -27,6 +27,10 @@ h1 {
 	width: fit-content;
 }
 
+a {
+	text-decoration: none;
+}
+
 #current-sessions {
 	height: 50vh;
 	width: 85%;

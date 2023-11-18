@@ -32,7 +32,10 @@ socket.on('new_result', function (data) {
 });
 
 socket.on('finalized', function (data) {
-	location.reload();
+	new Audio('/static/complete.mp3').play();
+	sleep(1500).then(() => {
+		location.reload();
+	});
 });
 
 
@@ -80,5 +83,7 @@ document.getElementById("debug").addEventListener('click', () => {
 });
 
 
-
+function sleep(ms) {
+	return new Promise(resolve => setTimeout(resolve, ms));
+}
 

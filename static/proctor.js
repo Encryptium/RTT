@@ -26,6 +26,7 @@ socket.on('new_result', function (data) {
 			<div id="test-${data.uid}" class="session">
 				<span class="test-id">${data.uid}</span>
 				<span class="trial">${data.trial.toUpperCase()} ⋅ ${data.score}ms</span>
+				<span class="debug" title="Results Not Available">Results Not Available<br><i>Collecting Data...</i></span>
 				<span class="status online">Online</span>
 			</div>
  		` + document.getElementById("current-sessions").innerHTML;

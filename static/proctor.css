@@ -25,6 +25,10 @@ h1 {
 	margin-top: 2em;
 	margin-left: 2em;
 	width: fit-content;
+	position: absolute;
+	top: 0.5em;
+	left: 1.5em;
+	transform: translate(-50%, -50%);
 }
 
 a {

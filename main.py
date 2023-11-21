@@ -91,6 +91,7 @@ def download_data():
 	conn = sqlite3.connect('db.sqlite3')
 	c = conn.cursor()
 	data = c.execute("SELECT * FROM results").fetchall()
+	conn.commit()
 	conn.close()
 
 	with open('Results.csv', 'w', newline='') as f:
@@ -118,6 +119,7 @@ def download_individual_data(uid):
 	conn = sqlite3.connect('db.sqlite3')
 	c = conn.cursor()
 	data = c.execute("SELECT * FROM results WHERE uid = ?", (uid,)).fetchall()
+	conn.commit()
 	conn.close()
 
 	with open('Results.csv', 'w', newline='') as f:

@@ -1,6 +1,6 @@
 # **RTT Software**
 
-Information on the Use for Experimentation
+Developed for a science far project for the purpose of measuring human reaction time based on environmental situations. Information on the Use for Experimentation
 
 # **Client // Interface**
 
